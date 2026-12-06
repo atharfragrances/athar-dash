@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>أثر — داش بورد</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أثر">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="boot" class="boot"><div class="boot-mark">أثر</div></div>
+
+<section id="lock" class="lock" hidden>
+  <div class="lock-inner">
+    <div class="lock-logo">أثر</div>
+    <h1 class="lock-title">داش بورد أثر</h1>
+    <p class="lock-sub">اكتب كلمة السر عشان تفتح أرقامك.</p>
+    <form id="lock-form" autocomplete="off">
+      <input id="pw" type="password" inputmode="text" placeholder="كلمة السر" autocomplete="current-password" aria-label="كلمة السر">
+      <button type="submit" id="pw-btn">افتح</button>
+    </form>
+    <p id="lock-msg" class="lock-msg" role="status"></p>
+    <p class="lock-foot">البيانات مشفّرة على السيرفر — مش بتتقرا غير بكلمة السر دي.</p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <div id="stale" class="stale" hidden></div>
+  <header class="topbar">
+    <div class="topbar-l">
+      <div class="brand">أثر</div>
+      <div class="date" id="today-label"></div>
+    </div>
+    <button id="lock-btn" class="ghost" type="button" aria-label="اقفل">قفل</button>
+  </header>
+  <main id="view" class="view"></main>
+  <nav class="tabbar" id="tabbar"></nav>
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-card" id="sheet-card"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
