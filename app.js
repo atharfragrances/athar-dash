@@ -112,7 +112,7 @@
     return '<div class="row">' + (o.num ? '<div class="num">' + esc(o.num) + '</div>' : '') +
       '<div class="body"><div class="t">' + esc(o.t) + '</div>' +
       (o.d ? '<div class="d">' + esc(o.d) + '</div>' : '') +
-      (o.meta ? '<div class="meta">' + o.meta + '</div>' : '') + '</div></div>';
+      (o.meta ? '<div class="meta">' + esc(o.meta) + '</div>' : '') + '</div></div>';
   }
   function sec(title, count) {
     return '<div class="sec"><h2>' + esc(title) + '</h2>' +
@@ -513,7 +513,7 @@
       visits: { t: 'زيارة — آخر ٧ أيام', v: ar(st.last7.visits), src: 'إجمالي آخر ٧ أيام لحد ' + st.last7.asOf + '. الرقم من تحليل المتجر.' },
       addToCart: { t: 'إضافة للسلة — آخر ٧ أيام', v: ar(st.last7.addToCart), src: 'إجمالي آخر ٧ أيام لحد ' + st.last7.asOf + '. النهاردة لوحده ' + ar(st.today.addToCart) + '.' },
       checkouts: { t: 'بداية دفع — آخر ٧ أيام', v: ar(st.last7.checkouts), src: 'إجمالي آخر ٧ أيام لحد ' + st.last7.asOf + '. النهاردة لوحده ' + ar(st.today.checkouts) + '.' },
-      orders: { t: 'طلبات — آخر ٧ أيام', v: big(st.last7.orders), src: 'إجمالي آخر ٧ أيام لحد ' + st.last7.asOf + '. آخر طلب حقيقي ' + st.lastOrder.date + ' — ' + ar(st.lastOrder.total) + ' ج.م (' + st.lastOrder.note + ').' }
+      orders: { t: 'طلبات — آخر ٧ أيام', v: big(st.last7.orders), src: 'إجمالي آخر ٧ أيام لحد ' + st.last7.asOf + '. آخر طلب حقيقي ' + st.lastOrder.date + ' — ' + ar(st.lastOrder.total) + ' ج.م (' + esc(st.lastOrder.note) + ').' }
     };
     var m = map[key]; if (!m) return;
     var rows = (wk.days || []).map(function (x) {
